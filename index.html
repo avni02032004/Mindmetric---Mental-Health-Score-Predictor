@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4fb" />
+  <title>MindMetric | Mental Health Score</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MindMetric home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>mind<span class="brand-accent">metric</span></span>
+      </a>
+      <span class="top-note"><span class="status-dot"></span> Personal wellness insight</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR WELLBEING, IN FOCUS</div>
+          <h1>Understand your habits.<br><em>Check in with yourself.</em></h1>
+          <p class="hero-description">Share a few details about your everyday routine to receive a machine-learning estimate of your mental health score.</p>
+          <div class="privacy-note"><span class="shield-icon" aria-hidden="true">✓</span> Your answers are sent to your locally running prediction API.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-center"><span class="sun"></span><span class="hill hill-back"></span><span class="hill hill-front"></span><span class="art-star star-one">✦</span><span class="art-star star-two">✧</span></div>
+          <div class="art-caption">A moment to<br>check in <span>✳</span></div>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="form-card">
+          <div class="section-heading">
+            <div>
+              <div class="step-label">YOUR CHECK-IN <span>01 / 01</span></div>
+              <h2>Tell us about you</h2>
+              <p>All fields are required to generate your estimate.</p>
+            </div>
+            <div class="heading-icon" aria-hidden="true">✳</div>
+          </div>
+
+          <form id="prediction-form">
+            <div class="form-section">
+              <div class="form-section-title"><span class="section-number">01</span><div><h3>About you</h3><p>A little background helps provide context.</p></div></div>
+              <div class="fields two-col">
+                <label class="field"><span>Age <b>*</b></span><input type="number" name="age" min="10" max="100" step="1" placeholder="e.g. 21" required /></label>
+                <label class="field"><span>Gender <b>*</b></span><select name="gender" required><option value="" disabled selected>Select gender</option><option>Male</option><option>Female</option></select></label>
+                <label class="field"><span>Country <b>*</b></span><input type="text" name="country" placeholder="e.g. India" autocomplete="country-name" required /></label>
+                <label class="field"><span>Academic level <b>*</b></span><select name="academic_level" required><option value="" disabled selected>Select your level</option><option>High School</option><option>Undergraduate</option><option>Graduate</option></select></label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title"><span class="section-number">02</span><div><h3>Your digital habits</h3><p>Think about your typical day.</p></div></div>
+              <div class="fields two-col">
+                <label class="field"><span>Most-used platform <b>*</b></span><select name="most_used_platform" required><option value="" disabled selected>Choose a platform</option><option>Facebook</option><option>LinkedIn</option><option>Instagram</option><option>Snapchat</option><option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option></select></label>
+                <label class="field"><span>Main purpose of use <b>*</b></span><select name="purpose_of_use" required><option value="" disabled selected>Choose a purpose</option><option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option></select></label>
+                <label class="field"><span>Average daily usage <b>*</b></span><div class="input-unit"><input type="number" name="avg_daily_usage_hours" min="0" max="24" step="0.1" placeholder="e.g. 5" required /><span>hours / day</span></div></label>
+                <label class="field"><span>Daily phone unlocks <b>*</b></span><input type="number" name="daily_unlocks" min="0" step="1" placeholder="e.g. 35" required /></label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title"><span class="section-number">03</span><div><h3>Your daily routine</h3><p>Approximate hours in a typical 24-hour day.</p></div></div>
+              <div class="fields two-col">
+                <label class="field"><span>Study hours <b>*</b></span><div class="input-unit"><input type="number" name="study_hours" min="0" max="24" step="0.1" placeholder="e.g. 4" required /><span>hours / day</span></div></label>
+                <label class="field"><span>Physical activity <b>*</b></span><div class="input-unit"><input type="number" name="physical_activity_hours" min="0" max="24" step="0.1" placeholder="e.g. 1" required /><span>hours / day</span></div></label>
+                <label class="field"><span>Sleep per night <b>*</b></span><div class="input-unit"><input type="number" name="sleep_hours_per_night" min="0" max="24" step="0.1" placeholder="e.g. 8" required /><span>hours / night</span></div></label>
+                <label class="field"><span>Current stress level <b>*</b></span><select name="stress_level" required><option value="" disabled selected>Choose a level</option><option>Low</option><option>Medium</option><option>High</option><option>Very High</option></select></label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <p><span class="required-star">*</span> Required fields</p>
+              <button type="submit" id="submit-button"><span class="button-label">Generate my score</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <aside class="result-column">
+          <section class="result-card" id="result-card" aria-live="polite">
+            <div class="result-topline"><span class="result-icon">✳</span><span id="result-status">YOUR RESULT</span></div>
+            <div id="empty-result" class="empty-result">
+              <div class="result-illustration" aria-hidden="true"><div class="illustration-circle"><span>♡</span></div><i class="spark spark-a">✦</i><i class="spark spark-b">✧</i></div>
+              <h2>Your score<br>will appear here</h2>
+              <p>Complete the check-in and we'll display the prediction from your model.</p>
+              <div class="result-placeholder"><span></span><span></span><span></span></div>
+            </div>
+            <div id="loading-result" class="loading-result" hidden>
+              <div class="loader"></div>
+              <h2>Taking a moment...</h2>
+              <p>Sending your answers to the prediction model.</p>
+              <div class="loading-bars"><span></span><span></span><span></span></div>
+            </div>
+            <div id="success-result" class="success-result" hidden>
+              <p class="score-label">PREDICTED MENTAL HEALTH SCORE</p>
+              <div class="score-number"><span id="score-value">—</span></div>
+              <p class="score-caption">Your model's estimated score</p>
+              <div class="result-divider"></div>
+              <p class="result-message">Your prediction is ready. Use it as a data point for reflection, not as a diagnosis or a substitute for professional support.</p>
+              <button type="button" id="reset-button" class="reset-button">Start a new check-in <span>↻</span></button>
+            </div>
+          </section>
+          <section class="gentle-reminder">
+            <div class="reminder-icon">☼</div>
+            <div><h3>A gentle reminder</h3><p>Mental wellbeing is more than a number. Be kind to yourself, take breaks, and reach out to someone you trust if you need support.</p></div>
+          </section>
+          <p class="disclaimer">This tool provides an ML-generated estimate based on submitted data. It is not a clinical assessment, diagnosis, or medical advice.</p>
+        </aside>
+      </div>
+    </main>
+    <footer><span>mind<span class="brand-accent">metric</span></span><span>Made for mindful self-reflection</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
